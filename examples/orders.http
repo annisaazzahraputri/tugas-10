@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:3001
+@orderId = GANTI_DENGAN_ID_DARI_RESPONSE_CREATE
+
+### CREATE - tambah pesanan
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "namaPelanggan": "Annisa",
+  "nomorTelepon": "081234567890",
+  "jenisLayanan": "Cuci Setrika",
+  "beratKg": 3.5,
+  "tanggalMasuk": "2026-12-16",
+  "catatan": "Pisahkan pakaian putih"
+}
+
+### READ ALL - semua pesanan
+GET {{baseUrl}}/orders
+
+### READ ONE - satu pesanan
+GET {{baseUrl}}/orders/{{orderId}}
+
+### UPDATE - ubah status
+PATCH {{baseUrl}}/orders/{{orderId}}
+Content-Type: application/json
+
+{
+  "status": "Diproses"
+}
+
+### DELETE - hapus pesanan
+DELETE {{baseUrl}}/orders/{{orderId}}

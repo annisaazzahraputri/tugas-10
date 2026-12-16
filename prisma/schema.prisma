@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+model Order {
+  id             String   @id @default(uuid())
+  kodePesanan    String   @unique
+  namaPelanggan  String
+  nomorTelepon   String
+  jenisLayanan   String
+  beratKg        Float
+  status         String   @default("Menunggu")
+  tanggalMasuk   DateTime
+  tanggalSelesai DateTime?
+  catatan        String?
+  totalHarga     Int
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([nomorTelepon])
+  @@index([tanggalMasuk])
+  @@map("orders")
+}
